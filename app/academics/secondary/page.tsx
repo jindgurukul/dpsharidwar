@@ -261,7 +261,7 @@ export default function SecondaryPage() {
                 </p>
               </div>
             </div>
-            <Button href={site.links.onlineAdmission} external>Register Online</Button>
+            <Button href="/admissions">How to Apply</Button>
           </div>
         </Reveal>
       </section>

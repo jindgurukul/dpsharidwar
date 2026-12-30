@@ -108,14 +108,12 @@ export default function Footer() {
                 <a href={site.links.erpLogin} target="_blank" rel="noopener noreferrer" className="hover:text-gold-300">Parent / Staff ERP Login</a>
               </li>
             </ul>
-            <a
-              href={site.links.onlineAdmission}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/admissions"
               className="mt-6 inline-block rounded-sm border-2 border-gold-400 bg-gold-400 px-5 py-2.5 text-sm font-semibold text-maroon-950 transition hover:bg-transparent hover:text-gold-300"
             >
-              Apply Online
-            </a>
+              Apply Now
+            </Link>
           </div>
         </div>
 

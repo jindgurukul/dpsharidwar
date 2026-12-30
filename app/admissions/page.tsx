@@ -14,7 +14,7 @@ export default function AdmissionsPage() {
       <PageHero
         eyebrow="Admissions Open"
         title="Begin your child's journey with us"
-        text="Admissions are open for Nursery to Class XI. Register online or visit the school office."
+        text="Admissions are open for Nursery to Class XI. Collect a registration form from the school office."
         crumbs={[{ label: "Admissions" }]}
        image={photo(53)} />
 
@@ -36,8 +36,7 @@ export default function AdmissionsPage() {
           ))}
         </div>
         <Reveal className="mt-14 flex flex-wrap justify-center gap-4">
-          <Button href={site.links.onlineAdmission} external>Register Online</Button>
-          <Button href="/contact" variant="outline">Enquire Now</Button>
+          <Button href="/contact">Enquire Now</Button>
         </Reveal>
       </section>
 

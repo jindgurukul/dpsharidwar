@@ -73,14 +73,12 @@ export default function Header() {
               <div className="font-deva text-xl text-maroon-700">॥ सेवा परमो धर्मः ॥</div>
               <div className="font-display text-base italic text-muted">{site.motto}</div>
             </div>
-            <a
-              href={site.links.onlineAdmission}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/admissions"
               className="border-2 border-maroon-700 bg-maroon-700 px-5 py-2.5 font-cinzel text-xs font-bold uppercase tracking-[0.16em] text-white transition hover:bg-sandal-50 hover:text-maroon-700"
             >
               Admissions Open
-            </a>
+            </Link>
           </div>
         </div>
         <EmblemBand />
@@ -132,14 +130,12 @@ export default function Header() {
           </nav>
           <span className="font-display text-lg font-semibold text-gold-300 xl:hidden">Haridwar DPS</span>
           <div className="flex items-center gap-2">
-            <a
-              href={site.links.onlineAdmission}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/admissions"
               className="hidden bg-gold-400 px-4 py-1.5 text-sm font-semibold text-maroon-950 transition hover:bg-white sm:inline-block"
             >
-              Apply Online
-            </a>
+              Apply Now
+            </Link>
             <button
               onClick={() => setOpen(true)}
               className="flex items-center gap-2 border border-white/30 px-3 py-1.5 text-sm font-semibold xl:hidden"
@@ -203,9 +199,9 @@ export default function Header() {
             </nav>
             <div className="space-y-3 p-5">
               <p className="text-center font-deva text-lg text-gold-300">॥ सेवा परमो धर्मः ॥</p>
-              <a href={site.links.onlineAdmission} target="_blank" rel="noopener noreferrer" className="block bg-gold-400 py-3.5 text-center font-bold text-maroon-950">
-                Apply Online
-              </a>
+              <Link href="/admissions" onClick={() => setOpen(false)} className="block bg-gold-400 py-3.5 text-center font-bold text-maroon-950">
+                Apply Now
+              </Link>
               <div className="grid grid-cols-3 gap-2 text-xs">
                 <a href={telHref(site.phones[0])} className="flex flex-col items-center gap-1 border border-white/15 py-3"><Phone className="h-4 w-4 text-gold-400" />Call</a>
                 <a href={`mailto:${site.email}`} className="flex flex-col items-center gap-1 border border-white/15 py-3"><Mail className="h-4 w-4 text-gold-400" />Email</a>

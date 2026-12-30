@@ -197,7 +197,7 @@ export function CtaBand() {
               board-exam success and a confident future.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <Button href="https://dpspherupur.admissionpedia.com" variant="sun" external>Apply Online</Button>
+              <Button href="/admissions" variant="sun">Apply for Admission</Button>
               <Button href="/academics/secondary" variant="light">Explore Senior Secondary</Button>
             </div>
           </div>

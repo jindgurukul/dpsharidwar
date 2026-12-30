@@ -17,7 +17,6 @@ export const site = {
   website: "https://dpspherupur.com",
   cbse: { affiliation: "3530678", schoolCode: "80148" },
   links: {
-    onlineAdmission: "https://dpspherupur.admissionpedia.com",
     erpLogin: "https://dpspherupur.edunexttechnologies.com",
   },
   mapQuery: "Delhi Public School Pherupur, Laksar Road, Haridwar, Uttarakhand 249404",
@@ -79,7 +78,7 @@ export const nav: NavGroup[] = [
 
 // Scrolling notices shown below the hero. Keep these current.
 export const notices = [
-  "Admissions open up to Class XI, including Senior Secondary streams. Register online today",
+  "Admissions open up to Class XI, including Senior Secondary streams. Register at the school office",
   "Science, Commerce and Humanities streams in Senior Secondary (Classes XI–XII)",
   "CBSE Mandatory Disclosure available in the Download Section",
   "Every student carries an RFID-enabled identity card for safety",

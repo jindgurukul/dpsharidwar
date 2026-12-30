@@ -23,7 +23,8 @@ npm run build && npm start
   listed exactly once in an album in `lib/photos.ts`. The gallery (`/gallery`) shows every album.
 - To add photos: drop them in `public/photos/`, add `p(n, width, height, alt)` entries to an album in `lib/photos.ts`.
 - Pages pick photos with `photo(n)` / `album("slug")`. Facilities and news items use a `photo` / `image` number in `lib/content.ts`.
-- Logo: `public/logo.webp`, rendered everywhere by `components/Emblem.tsx`. Replace that one file to change it.
+- Logo: `public/photos/logo/main-logo.png`, rendered everywhere by `components/Emblem.tsx`. Replace that one file to change it.
+  The browser-tab icon (`app/favicon.ico`) and phone home-screen icon (`app/apple-icon.png`) are made from it and must be regenerated separately.
 
 ## Pages
 
@@ -43,7 +44,6 @@ generic wording was used instead:
 - Facility descriptions, learning-stage descriptions and three news items (Foundation Day, Yoga Day, Harela)
   are written from the gallery and page headings. Replace them with real news.
 - Download links point to the existing site's pages. Upload the PDFs to `public/files/` and update `downloads`.
-- The emblem is an SVG drawn to match the four described symbols. Swap in the official logo if preferred.
 - Senior-class timings (the source only covers Nursery–VIII).
 - **Secondary page (`/academics/secondary`)**: which streams (Science PCM/PCB, Commerce, Humanities) and electives
   are actually offered, the subject lists, and the "leads towards" career examples (`streams` in `lib/content.ts`).

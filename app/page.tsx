@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Bell, CalendarDays, Download, LogIn, MapPin, Navigation, UserPlus } from "lucide-react";
 import Hero from "@/components/home/Hero";
+import KeyPeople from "@/components/home/KeyPeople";
 import LeaderTabs from "@/components/home/LeaderTabs";
 import Reveal from "@/components/Reveal";
 import Icon from "@/components/Icon";
@@ -12,7 +13,7 @@ import { album, allPhotos, photo } from "@/lib/photos";
 import { notices, site } from "@/lib/site";
 
 const quickLinks = [
-  { title: "Online Admission", text: "Register in minutes", href: site.links.onlineAdmission, icon: UserPlus, external: true, cls: "bg-maroon-700 text-white" },
+  { title: "Admissions", text: "Process & documents", href: "/admissions", icon: UserPlus, cls: "bg-maroon-700 text-white" },
   { title: "Yearly Planner", text: "Events at a glance", href: "/academics#planner", icon: CalendarDays, cls: "bg-gold-400 text-maroon-950" },
   { title: "Downloads", text: "Circulars & disclosures", href: "/downloads", icon: Download, cls: "bg-ganga-600 text-white" },
   { title: "ERP Login", text: "Parent & staff portal", href: site.links.erpLogin, icon: LogIn, external: true, cls: "bg-ink text-white" },
@@ -267,6 +268,8 @@ export default function Home() {
         />
         <div className="mt-12"><LeaderTabs leaders={leaders} /></div>
       </section>
+
+      <KeyPeople />
 
       {/* Gallery */}
       <section className="bg-sandal-100 py-20 lg:py-28">

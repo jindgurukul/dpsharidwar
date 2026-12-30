@@ -233,7 +233,7 @@ export const admissionDocuments = [
 ];
 
 export const admissionSteps = [
-  { title: "Register", text: "Fill the online registration form or collect a form from the school office." },
+  { title: "Register", text: "Collect a registration form from the school office and fill it in." },
   { title: "Submit", text: "Submit the completed form with the documents within three days of issue." },
   { title: "Interact", text: "Attend the written test / observation and interaction on the given date." },
   { title: "Confirm", text: "Seats are confirmed based on the outcome and seat availability." },
@@ -312,7 +312,7 @@ export const news: { title: string; category: string; text: string; href: string
   {
     title: "Admissions Open: Nursery to Class XI",
     category: "Admissions",
-    text: "Registrations are open for Nursery to Class XI. Apply online or visit the school office on Laksar Road, Pherupur.",
+    text: "Registrations are open for Nursery to Class XI. Visit the school office on Laksar Road, Pherupur.",
     href: "/admissions",
     image: 2,
   },
