@@ -2,11 +2,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Bell, CalendarDays, Download, LogIn, MapPin, Navigation, UserPlus } from "lucide-react";
 import Hero from "@/components/home/Hero";
-import KeyPeople from "@/components/home/KeyPeople";
 import LeaderTabs from "@/components/home/LeaderTabs";
 import Reveal from "@/components/Reveal";
 import Icon from "@/components/Icon";
-import { Corners, Diya, Divider, EmblemBand, EmblemDiamond, Lotus, Mandala, Om, Shloka } from "@/components/Sacred";
+import { Corners, Diya, Divider, EmblemBand, EmblemDiamond, Lotus, Mandala, Om, Shloka, SymbolIcon } from "@/components/Sacred";
 import { Button, CtaBand, Eyebrow, SectionHeading } from "@/components/ui";
 import { distances, facilities, homeIntro, leaders, logoSymbols, news, streams } from "@/lib/content";
 import { album, allPhotos, photo } from "@/lib/photos";
@@ -269,8 +268,6 @@ export default function Home() {
         <div className="mt-12"><LeaderTabs leaders={leaders} /></div>
       </section>
 
-      <KeyPeople />
-
       {/* Gallery */}
       <section className="bg-sandal-100 py-20 lg:py-28">
         <div className="container-x">
@@ -399,11 +396,13 @@ function SymbolCard({ i }: { i: number }) {
   const s = logoSymbols[i];
   return (
     <div className={`relative border-2 p-6 ${symbolTone[i]}`}>
-      <div className="flex items-center gap-3">
-        <span className="h-3 w-3 rotate-45 bg-gold-400" />
-        <h3 className="font-display text-2xl font-bold">{s.name}</h3>
+      <div className="flex items-center gap-5">
+        <SymbolIcon src={s.icon} className="h-20 w-20 sm:h-24 sm:w-24" />
+        <div>
+          <h3 className="font-display text-2xl font-bold">{s.name}</h3>
+          <p className="mt-2 text-[0.95rem] leading-relaxed opacity-85">{s.text}</p>
+        </div>
       </div>
-      <p className="mt-2 text-[0.95rem] leading-relaxed opacity-85">{s.text}</p>
     </div>
   );
 }

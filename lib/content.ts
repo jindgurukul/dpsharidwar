@@ -114,21 +114,25 @@ export const objectives = [
 export const logoSymbols = [
   {
     name: "The Sun",
+    icon: "/four-symbols/sun.jpeg",
     text: "Radiance, energy, progress and life. The Sun stands for strength, courage, determination, discipline and dedication.",
     color: "from-saffron-400 to-saffron-600",
   },
   {
     name: "The Conch",
+    icon: "/four-symbols/shank.jpeg",
     text: "The Panchajanya calls responsible people to awaken when injustice, untruth and unrighteousness grow, and to protect truth, Dharma and justice.",
     color: "from-ganga-500 to-ganga-600",
   },
   {
     name: "The Lamp",
+    icon: "/four-symbols/diya.jpeg",
     text: "Sacrifice, service and dedication. The Lamp teaches us to accept hardship for the welfare of others and to light the path for those around us.",
     color: "from-gold-400 to-gold-500",
   },
   {
     name: "The Lotus",
+    icon: "/four-symbols/kamal.jpeg",
     text: "The fourth symbol of our emblem. It stands for purity of thought, rising above one's surroundings to bloom in knowledge and virtue.",
     color: "from-lotus-400 to-lotus-500",
   },

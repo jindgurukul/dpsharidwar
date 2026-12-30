@@ -1,3 +1,6 @@
+import Image from "next/image";
+import { logoSymbols } from "@/lib/content";
+
 // Sacred ornaments used across the site: Om, lotus, mandala, diya, toran,
 // dividers, corner filigree, falling petals and shloka blocks.
 // All are plain SVG/markup, so they render on the server.
@@ -254,30 +257,25 @@ export function EmblemBand({ className = "" }: { className?: string }) {
   return <div className={`band-emblem w-full ${className}`} aria-hidden />;
 }
 
-/**
- * The four panels of the emblem (Sun, Conch, Lamp, Lotus) as a diamond,
- * drawn in the emblem's own colours. Used as a section ornament.
- */
+/** One emblem panel from public/four-symbols, trimmed to its diamond shape. */
+export function SymbolIcon({ src, className = "h-20 w-20", sizes = "160px" }: { src: string; className?: string; sizes?: string }) {
+  return (
+    <span className={`block shrink-0 ${className.includes("absolute") ? "" : "relative"} ${className}`} aria-hidden>
+      <Image src={src} alt="" fill sizes={sizes} className="object-cover [clip-path:polygon(50%_1.5%,98.5%_50%,50%_98.5%,1.5%_50%)]" />
+    </span>
+  );
+}
+
+// Same places as in the logo: Sun top, Conch left, Lamp bottom, Lotus right.
+const panelPlace = ["left-1/4 top-0", "left-0 top-1/4", "left-1/4 top-1/2", "left-1/2 top-1/4"];
+
+/** The four emblem panels (Sun, Conch, Lamp, Lotus) joined into one diamond. */
 export function EmblemDiamond({ className = "h-16 w-16" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 100 100" className={className} aria-hidden>
-      <g transform="rotate(45 50 50)">
-        <rect x="14" y="14" width="35" height="35" fill="#ffffff" stroke="#1d1416" strokeWidth="2" />
-        <rect x="51" y="14" width="35" height="35" fill="#2394b3" stroke="#1d1416" strokeWidth="2" />
-        <rect x="14" y="51" width="35" height="35" fill="#b81f2b" stroke="#1d1416" strokeWidth="2" />
-        <rect x="51" y="51" width="35" height="35" fill="#1d1416" stroke="#1d1416" strokeWidth="2" />
-      </g>
-      <circle cx="50" cy="25" r="7" fill="#ec7a1c" />
-      <g stroke="#f2c20f" strokeWidth="1.6">
-        {Array.from({ length: 12 }, (_, i) => (
-          <line key={i} x1="50" y1="25" x2={50 + 11 * Math.cos((i * Math.PI) / 6)} y2={25 + 11 * Math.sin((i * Math.PI) / 6)} />
-        ))}
-      </g>
-      <circle cx="50" cy="25" r="5.5" fill="#f2c20f" />
-      <path d="M75 52c3-6 3-10 0-14-3 4-3 8 0 14zM75 52c-5-1-8-4-9-9 5 1 8 4 9 9zM75 52c5-1 8-4 9-9-5 1-8 4-9 9z" fill="#ec7a1c" />
-      <path d="M50 80c-6 0-9-3-10-6h20c-1 3-4 6-10 6z" fill="#f59b45" />
-      <path d="M50 66c2 3 2 5 0 7-2-2-2-4 0-7z" fill="#f2c20f" />
-      <path d="M22 50c3-5 10-6 13-2-1 4-7 6-13 2z" fill="#fffaf0" stroke="#5f4f49" strokeWidth="0.8" />
-    </svg>
+    <div className={`relative ${className}`} aria-hidden>
+      {logoSymbols.map((s, i) => (
+        <SymbolIcon key={s.name} src={s.icon} sizes="192px" className={`absolute h-1/2 w-1/2 ${panelPlace[i]}`} />
+      ))}
+    </div>
   );
 }
