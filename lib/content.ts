@@ -147,6 +147,10 @@ export type Leader = {
   paragraphs: string[];
   quote?: { deva: string; roman: string; meaning: string };
   signature?: string[];
+  /** Shown on the homepage instead of the second paragraph */
+  summary?: string;
+  /** `focus`: where the face is (CSS object-position) */
+  photo?: { src: string; focus: string };
 };
 
 export const leaders: Leader[] = [
@@ -155,30 +159,46 @@ export const leaders: Leader[] = [
     role: "Founder",
     name: "Peethadhishwar Shri Mahant Rajesh Swarup Ji Maharaj",
     title: "Founder's Message",
+    photo: { src: "/important/Founder Photo.jpeg", focus: "38% 0%" },
     excerpt:
-      "Education should build a strong, cultured and responsible personality, not merely pass on textbook knowledge.",
+      "Education is not merely a means of acquiring academic knowledge from textbooks, but the foundation for building a strong, cultured, and responsible personality.",
     paragraphs: [
-      "Haridwar DPS, Pherupur–Ramkhera was founded to provide quality education while nurturing Indian culture, moral values, discipline, self-confidence and patriotism in every child.",
-      "I believe education must build a strong, cultured and responsible personality, not merely pass on textbook knowledge. Every child carries a unique talent, and it is our duty to identify it and give it room to grow.",
-      "At our school, every student gets equal opportunities: in academics, in sports, in creative activities and in developing scientific thinking. Through positive teaching and modern technological knowledge, we prepare children to take their place in a changing world while staying rooted in their values and social responsibility.",
-      "Our commitment is to guide every student on the path of knowledge, values, self-confidence and success.",
+      "The vision behind the establishment of Haridwar DPS, Pherupur-Ramkhera, Haridwar, is to provide quality education to students while nurturing in them Indian culture, moral values, discipline, self-confidence, and a spirit of patriotism. We firmly believe that education is not merely a means of acquiring academic knowledge from textbooks, but the foundation for building a strong, cultured, and responsible personality.",
+      "Our goal is to identify the inherent talents of every student and provide equal opportunities for their growth and development. We aspire to enable our students to achieve academic excellence while also making their mark in sports, creative activities, scientific thinking, and social responsibility.",
+      "We believe that every child possesses unique talents and unlimited potential. With proper guidance, a positive learning environment, and inspiring teaching methodologies, these abilities can be nurtured to reach new heights. With this objective, we place special emphasis on the holistic development of students, character building, moral education, and the integration of modern technological knowledge.",
+      "For us, the true purpose of education is to develop citizens who are not only knowledgeable but also humble, compassionate, self-reliant, disciplined, and dutiful. We want our students to face every challenge in life with courage, wisdom, and a positive attitude, while making meaningful contributions to the progress of society and the nation.",
+      "The partnership of parents, teachers, and school management is essential to achieving this noble objective. We firmly believe that through mutual cooperation, trust, and dedication, we can lay a strong foundation for every student's bright and successful future.",
+      "Let us work together to create an educational environment where knowledge is accompanied by values, education is strengthened by discipline, and success is enriched with compassion and humanity.",
+      "Our Commitment: To guide every student on the path of knowledge, values, self-confidence, and success.",
     ],
-    signature: ["Haridwar DPS, Pherupur–Ramkhera, Haridwar", "Shri Lajja Ram Ashram & Educational Institute"],
+    signature: ["Haridwar DPS, Pherupur-Ramkhera, Haridwar, Uttarakhand", "& Shri Lajja Ram Ashram & Educational Institute"],
   },
   {
     slug: "president",
     role: "President",
-    name: "President, Haridwar DPS",
+    name: "Shivendu Bhardwaj",
     title: "Importance and Objectives of Education",
+    photo: { src: "/important/Shivendu Bhardwaj President.jpeg", focus: "52% 0%" },
     excerpt:
-      "Knowledge is enduring wealth. It cannot be stolen or destroyed, and it grows when it is shared.",
+      "Knowledge is a form of wealth that does not diminish when shared; rather, it continues to grow.",
+    summary:
+      "Education is not merely a means of earning a livelihood; rather, it is the foundation for the holistic development of personality, the cultivation of wisdom, character building, self-discipline, righteous conduct, and the awakening of a sense of responsibility towards the nation.",
     paragraphs: [
-      "Education, or knowledge, is the fundamental element that makes human beings wise and discerning. The Vedas call on us: मनुर्भव (Manurbhava), “Be Human”. True education is what helps us become fully human.",
-      "Education removes misconceptions, doubts and uncertainties. It is like a third eye, letting us see what was hidden and understand what was confusing.",
-      "Knowledge is enduring wealth. It cannot be stolen or destroyed, and unlike any other wealth it grows when it is shared. That is why the role of the Acharya, the teacher, is so sacred: through their conduct and character the teacher shapes the minds and lives of the next generation.",
-      "We are committed to an education that combines the timeless wisdom of our tradition with the needs of the modern world.",
+      "Education (Knowledge) is the fundamental element that makes human beings wise and discerning, distinguishes them from animals, and develops the true spirit of the Vedic expression “मनुर्भव” (Manurbhava), meaning “Be Human.” Education removes various kinds of misconceptions, doubts, and uncertainties from human life and often enables us to perceive the hidden truth beyond what is immediately visible. Education is like the third eye of living beings. A person who lacks this third eye of knowledge lives, in a sense, in the darkness of ignorance.",
+      "In the absence of education, human life becomes as insignificant as the tail of a dog. It is through education that a person earns respect, honour, and recognition throughout the country and across the world. Among all worldly possessions, education is the greatest wealth because it can neither be stolen nor purchased with money, nor can it ever be destroyed. Knowledge is a form of wealth that does not diminish when shared; rather, it continues to grow.",
+      "The primary purpose of education is to develop the ability to control the senses and to liberate human beings from the bonds of jealousy, hatred, greed, attachment, sorrow, and other negative tendencies. Through education, a person progresses towards the ultimate purpose of life and attains true happiness and peace. This principle is expressed in the Indian tradition of knowledge through the saying, “सा विद्या या विमुक्तये” (Sa Vidya Ya Vimuktaye), which means, “That alone is true knowledge which liberates a person from bondage.”",
+      "Throughout the entire corpus of Indian literature, education and Dharma (righteousness and moral duty) have been regarded as interdependent. The word Dharma has been interpreted in various ways. The traditional expression, “धारणाद् धर्म इत्याहुः, धर्मो धारयते प्रजाः”, means that Dharma is that which sustains and upholds society. Dharma inspires human beings to follow proper conduct, righteous thoughts, good behaviour, and their duties and responsibilities. Knowledge is the fundamental basis of Dharma. A knowledgeable person is considered capable of understanding the true essence of Dharma, and their righteous conduct becomes an ideal of morality and proper behaviour for society.",
+      "Virtues such as patience, peace, non-violence, kindness, compassion, sympathy, courtesy, love, self-control, and truthfulness discipline and enrich human life. These virtues contribute not only to the development of an individual but also to the character of society and the nation. In this context, the following saying is particularly significant:",
+      "“आत्मनः प्रतिकूलानि परेषां न समाचरेत्।”",
+      "This means, “One should not treat others in a manner that one would not wish to be treated oneself.” Dharma and knowledge unite people rather than divide them. Remaining devoted to one's duties is the true expression of practising Dharma. For example, a soldier, motivated by a sense of duty, dedicates everything to the protection of the motherland. Dharma is considered an integral part of education because it ensures that the ability to distinguish between right and wrong remains intact and that human virtues develop in place of animalistic tendencies.",
+      "Similarly, an Acharya who imparts lessons in righteous conduct, discipline, and the values of life holds a position of great respect. The ideal Acharya is one who practises good conduct and teaches disciples:",
+      "“यान्यस्माकं सुचरितानि तानि त्वयोपास्यानि, नो इतराणि।”",
+      "This means, “Follow those exemplary actions of ours that are worthy of emulation, and not the others.” An Acharya provides students with the wisdom to distinguish between right and wrong, truth and falsehood, and righteous and unrighteous conduct. Merely acquiring knowledge of scriptures is not sufficient. If a teacher's own conduct and character are corrupt, their knowledge cannot serve as an ideal for society. In the Indian tradition, purity of conduct is considered as essential as the possession of knowledge in a teacher.",
+      "In the acquisition of education, the roles of not only teachers but also the family, environment, society, and surroundings are of great significance. Therefore, the atmosphere within the family, community, neighbourhood, and educational institutions should be pure, cultured, and conducive to righteous conduct. A child learns many things, both directly and indirectly, from the surrounding environment. The good and bad influences of neighbours and members of society also leave an impression on the child's character. Just as air absorbs and spreads the fragrance or foul smell of its surroundings, human beings are similarly influenced by the values and संस्कार (moral impressions) of their environment.",
+      "Thus, the foregoing discussion clearly establishes the indispensability of education in human life. Human birth itself is considered exceedingly rare, and the attainment of quality education and noble values is even more significant. Education is not merely a means of earning a livelihood; rather, it is the foundation for the holistic development of personality, the cultivation of wisdom, character building, self-discipline, righteous conduct, and the awakening of a sense of responsibility towards the nation. Such education truly makes a person human and instils an awareness of their responsibilities towards themselves, society, and the nation.",
     ],
     quote: { deva: "मनुर्भव", roman: "Manurbhava", meaning: "Be Human" },
+    signature: ["Haridwar DPS, Pherupur-Ramkhera, Haridwar, Uttarakhand", "& Shri Lajja Ram Ashram & Educational Institute"],
   },
   {
     slug: "principal",

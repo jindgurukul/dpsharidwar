@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Quote } from "lucide-react";
@@ -31,8 +32,22 @@ export default async function LeaderPage({ params }: PageProps<"/leadership/[slu
         <Reveal>
           <aside className="sticky top-28 overflow-hidden rounded-lg bg-maroon-900 text-white">
             <div className="relative grid aspect-square place-items-center bg-[radial-gradient(circle_at_50%_30%,_#8a1620,_#3d0b10_70%)]">
-              <div className="absolute inset-0 bg-grain" />
-              <Emblem className="relative h-40 w-40" uid={`ldr-${leader.slug}`} />
+              {leader.photo ? (
+                <Image
+                  src={leader.photo.src}
+                  alt={`${leader.name}, ${leader.role}`}
+                  fill
+                  preload
+                  sizes="(min-width: 1024px) 320px, 100vw"
+                  className="object-cover"
+                  style={{ objectPosition: leader.photo.focus }}
+                />
+              ) : (
+                <>
+                  <div className="absolute inset-0 bg-grain" />
+                  <Emblem className="relative h-40 w-40" uid={`ldr-${leader.slug}`} />
+                </>
+              )}
             </div>
             <div className="p-7">
               <div className="text-xs font-bold uppercase tracking-[0.2em] text-gold-400">{leader.role}</div>
@@ -65,8 +80,18 @@ export default async function LeaderPage({ params }: PageProps<"/leadership/[slu
           )}
 
           <Reveal delay={0.15} className="prose-school mt-10">
-            {leader.paragraphs.map((p) => <p key={p}>{p}</p>)}
+            {/* A paragraph that starts in Sanskrit is a verse */}
+            {leader.paragraphs.map((p) => <p key={p} className={/^“[\u0900-\u097F]/.test(p) ? "font-deva text-xl text-saffron-600" : undefined}>{p}</p>)}
           </Reveal>
+
+          {leader.signature && (
+            <div className="mt-10 border-t border-sandal-200 pt-6">
+              <p className="text-muted">With best wishes,</p>
+              <p className="mt-2 font-display text-2xl font-bold text-maroon-900">{leader.name}</p>
+              <p className="font-semibold text-saffron-600">{leader.role}</p>
+              {leader.signature.map((s) => <p key={s} className="text-sm text-muted">{s}</p>)}
+            </div>
+          )}
 
           <div className="mt-14 grid gap-4 sm:grid-cols-2">
             {others.map((o) => (

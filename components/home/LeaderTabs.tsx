@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
@@ -27,8 +28,12 @@ export default function LeaderTabs({ leaders }: { leaders: Leader[] }) {
                 on ? "border-saffron-500 bg-white shadow-md shadow-maroon-900/10" : "border-transparent bg-sandal-100 hover:bg-white"
               }`}
             >
-              <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-white ring-2 ring-gold-400">
-                <Emblem className="h-11 w-11" />
+              <span className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full bg-white ring-2 ring-gold-400">
+                {x.photo ? (
+                  <Image src={x.photo.src} alt="" width={160} height={160} className="h-full w-full object-cover" style={{ objectPosition: x.photo.focus }} />
+                ) : (
+                  <Emblem className="h-11 w-11" />
+                )}
               </span>
               <span>
                 <span className="block font-cinzel text-[10px] font-bold uppercase tracking-[0.18em] text-muted">Message from the</span>
@@ -60,7 +65,7 @@ export default function LeaderTabs({ leaders }: { leaders: Leader[] }) {
                 <span className="text-sm">({l.quote.roman}: “{l.quote.meaning}”)</span>
               </p>
             )}
-            <p className="mt-6 max-w-2xl leading-relaxed text-white/70">{l.paragraphs[1]}</p>
+            <p className="mt-6 max-w-2xl leading-relaxed text-white/70">{l.summary ?? l.paragraphs[1]}</p>
             <div className="mt-10 flex flex-wrap items-center justify-between gap-6 border-t border-gold-400/30 pt-6">
               <div>
                 <div className="font-display text-xl font-bold text-gold-200">{l.name}</div>

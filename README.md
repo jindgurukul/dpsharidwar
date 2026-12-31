@@ -40,7 +40,7 @@ generic wording was used instead:
 - Fee structure amounts, transport rules, uniform details, holiday list, and SMC/POCSO/PTA member lists
   (the pages tell visitors to contact the school office).
 - Lotus symbol meaning (`logoSymbols` in `lib/content.ts`). The source text was incomplete.
-- President's and Principal's names (currently shown by role only).
+- Principal's name and photo (currently shown by role only).
 - Facility descriptions, learning-stage descriptions and three news items (Foundation Day, Yoga Day, Harela)
   are written from the gallery and page headings. Replace them with real news.
 - Download links point to the existing site's pages. Upload the PDFs to `public/files/` and update `downloads`.

@@ -12,7 +12,7 @@ export const site = {
     line2: "Pherupur, Haridwar",
     state: "Uttarakhand – 249404",
   },
-  phones: ["+91 9085095002", "+91 7417654002"],
+  phones: ["+91 9085095002"],
   email: "haridwardps2026@gmail.com",
   website: "https://haridwardps.in",
   cbse: { affiliation: "3530678", schoolCode: "80148" },
