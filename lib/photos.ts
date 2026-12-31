@@ -1,6 +1,14 @@
 // Generated from public/photos. Every school photo is listed here exactly once.
 
-export type Photo = { src: string; w: number; h: number; alt: string };
+export type Photo = {
+  src: string;
+  w: number;
+  h: number;
+  alt: string;
+  /** API photos only: ready-made sizes, and the original when downloads are allowed */
+  sizes?: { width: number; url: string }[];
+  download?: string;
+};
 export type AlbumCategory = "Campus" | "Academics" | "Celebrations" | "National Days" | "Activities";
 export type Album = { slug: string; title: string; category: AlbumCategory; text: string; photos: Photo[] };
 

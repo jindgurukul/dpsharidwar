@@ -8,7 +8,6 @@ import PhotoGrid from "@/components/photos/PhotoGrid";
 import { duplicateDocs, feeRules, parentGuidelines, pta, tcRules } from "@/lib/content";
 import PtaCommittee from "@/components/PtaCommittee";
 import { Corners, Divider } from "@/components/Sacred";
-import { site } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Parent Zone", description: "Guidelines for parents, fee rules, PTA, transfer certificate and transport information at Haridwar DPS." };
 
@@ -120,12 +119,6 @@ export default function ParentsPage() {
               <Button href="/contact">Contact Us</Button>
             </div>
           </Reveal>
-          <div className="mt-6">
-            <Note>
-              Parents can track updates, circulars and fee details on the{" "}
-              <a href={site.links.erpLogin} target="_blank" rel="noopener noreferrer" className="font-semibold underline">school ERP portal</a>.
-            </Note>
-          </div>
         </ZoneSection>
       </ZoneLayout>
       <CtaBand />

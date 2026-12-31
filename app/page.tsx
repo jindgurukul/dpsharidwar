@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Bell, CalendarDays, Download, LogIn, MapPin, Navigation, UserPlus } from "lucide-react";
+import { ArrowRight, Bell, CalendarDays, Download, MapPin, Navigation, Phone, UserPlus } from "lucide-react";
 import Hero from "@/components/home/Hero";
 import LeaderTabs from "@/components/home/LeaderTabs";
 import Reveal from "@/components/Reveal";
@@ -15,7 +15,7 @@ const quickLinks = [
   { title: "Admissions", text: "Process & documents", href: "/admissions", icon: UserPlus, cls: "bg-maroon-700 text-white" },
   { title: "Yearly Planner", text: "Events at a glance", href: "/academics#planner", icon: CalendarDays, cls: "bg-gold-400 text-maroon-950" },
   { title: "Downloads", text: "Circulars & disclosures", href: "/downloads", icon: Download, cls: "bg-ganga-600 text-white" },
-  { title: "ERP Login", text: "Parent & staff portal", href: site.links.erpLogin, icon: LogIn, external: true, cls: "bg-ink text-white" },
+  { title: "Contact", text: "Call, email or visit us", href: "/contact", icon: Phone, cls: "bg-ink text-white" },
 ];
 
 // Core values in English and Sanskrit.
@@ -306,7 +306,6 @@ export default function Home() {
               <Reveal key={q.title} delay={i * 0.06}>
                 <a
                   href={q.href}
-                  {...(q.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   className={`group relative flex aspect-[5/4] flex-col justify-between p-6 transition hover:brightness-110 ${q.cls}`}
                 >
                   <Corners className="opacity-40" size="h-6 w-6" />

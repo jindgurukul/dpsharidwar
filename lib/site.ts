@@ -16,9 +16,6 @@ export const site = {
   email: "info@dpspherupur.com",
   website: "https://dpspherupur.com",
   cbse: { affiliation: "3530678", schoolCode: "80148" },
-  links: {
-    erpLogin: "https://dpspherupur.edunexttechnologies.com",
-  },
   mapQuery: "Delhi Public School Pherupur, Laksar Road, Haridwar, Uttarakhand 249404",
 } as const;
 

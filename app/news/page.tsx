@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import EventsList from "@/components/school/EventsList";
 import { CtaBand, PageHero } from "@/components/ui";
 import { news } from "@/lib/content";
 import { photo } from "@/lib/photos";
@@ -16,6 +18,11 @@ export default function NewsPage() {
     <>
       <PageHero eyebrow="News & Events" title="What's happening at school" crumbs={[{ label: "News & Events" }]} image={photo(138)} />
       <section className="container-x py-20 lg:py-24">
+        <Suspense fallback={null}>
+          <div className="mb-20 empty:hidden">
+            <EventsList />
+          </div>
+        </Suspense>
         <Reveal>
           <Link href={featured.href} className="group grid overflow-hidden rounded-lg bg-maroon-900 text-white lg:grid-cols-2">
             <div className="relative min-h-72 overflow-hidden">

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { Expand, Images } from "lucide-react";
 import Lightbox from "./Lightbox";
+import { photoLoader } from "@/lib/photoLoader";
 import type { Photo } from "@/lib/photos";
 
 /**
@@ -38,6 +39,7 @@ export default function PhotoGrid({
             <Image
               src={p.src}
               alt={p.alt}
+              loader={p.sizes && photoLoader(p.sizes)}
               width={p.w}
               height={p.h}
               sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"

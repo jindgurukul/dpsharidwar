@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LogIn, Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import Emblem from "./Emblem";
 import { Diya, Divider, EmblemBand, Om, TempleSkyline } from "./Sacred";
 import { site, telHref } from "@/lib/site";
@@ -102,10 +102,6 @@ export default function Footer() {
               <li className="flex gap-3">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-saffron-400" />
                 <a href={`mailto:${site.email}`} className="hover:text-gold-300">{site.email}</a>
-              </li>
-              <li className="flex gap-3">
-                <LogIn className="mt-0.5 h-4 w-4 shrink-0 text-saffron-400" />
-                <a href={site.links.erpLogin} target="_blank" rel="noopener noreferrer" className="hover:text-gold-300">Parent / Staff ERP Login</a>
               </li>
             </ul>
             <Link

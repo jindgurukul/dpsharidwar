@@ -19,7 +19,7 @@ const approach = [
   { icon: Brush, title: "Art-Integrated Learning", text: "In line with NEP, art is used as a medium to teach concepts across subjects." },
   { icon: Microscope, title: "Scientific Temper", text: "Composite science and maths labs encourage observation, questioning and experiment." },
   { icon: Atom, title: "Digital Classrooms", text: "Computer labs and digital facilities prepare students for a technology-driven world." },
-  { icon: Users, title: "Parents as Partners", text: "Regular communication through the almanac, PTA and ERP portal." },
+  { icon: Users, title: "Parents as Partners", text: "Regular communication through the almanac and PTA." },
 ];
 
 const resources = [

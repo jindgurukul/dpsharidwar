@@ -3,7 +3,8 @@
 import { useCallback, useEffect } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download, X } from "lucide-react";
+import { photoLoader } from "@/lib/photoLoader";
 import type { Photo } from "@/lib/photos";
 
 /** Full-screen photo viewer. Arrow keys / swipe-buttons to navigate, Esc to close. */
@@ -64,6 +65,11 @@ export default function Lightbox({
                 {index! + 1} / {photos.length}
               </div>
             </div>
+            {ph.download && (
+              <a href={ph.download} aria-label="Download photo" className="ml-auto grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/10 transition hover:bg-white hover:text-maroon-900">
+                <Download className="h-5 w-5" />
+              </a>
+            )}
             <button onClick={onClose} aria-label="Close" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/10 transition hover:bg-white hover:text-maroon-900">
               <X className="h-5 w-5" />
             </button>
@@ -79,7 +85,7 @@ export default function Lightbox({
                 exit={{ opacity: 0, scale: 0.97 }}
                 transition={{ duration: 0.25 }}
               >
-                <Image src={ph.src} alt={ph.alt} fill sizes="100vw" className="object-contain" onClick={(e) => e.stopPropagation()} />
+                <Image src={ph.src} alt={ph.alt} loader={ph.sizes && photoLoader(ph.sizes)} fill sizes="100vw" className="object-contain" onClick={(e) => e.stopPropagation()} />
               </motion.div>
             </AnimatePresence>
             {photos.length > 1 && (
@@ -111,7 +117,7 @@ export default function Lightbox({
                   aria-label={`Show photo ${i + 1}`}
                   className={`relative h-14 w-20 shrink-0 overflow-hidden rounded-lg transition ${i === index ? "ring-2 ring-gold-400" : "opacity-50 hover:opacity-100"}`}
                 >
-                  <Image src={p.src} alt="" fill sizes="80px" className="object-cover" />
+                  <Image src={p.src} alt="" loader={p.sizes && photoLoader(p.sizes)} fill sizes="80px" className="object-cover" />
                 </button>
               ))}
             </div>

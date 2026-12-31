@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Cinzel, Cormorant_Garamond, Mukta, Tiro_Devanagari_Sanskrit } from "next/font/google";
 import Header from "@/components/Header";
@@ -31,7 +32,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${fonts} antialiased`}>
       <body className="flex min-h-screen flex-col">
-        <Header />
+        {/* The header reads the URL, which event and album pages only know at request time */}
+        <Suspense fallback={null}>
+          <Header />
+        </Suspense>
         <main className="flex-1">{children}</main>
         <Footer />
       </body>

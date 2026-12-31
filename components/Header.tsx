@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronDown, LogIn, Mail, Menu, Phone, X } from "lucide-react";
+import { ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
 import Emblem from "./Emblem";
 import { EmblemBand, Om } from "./Sacred";
 import { nav, site, telHref } from "@/lib/site";
@@ -48,7 +48,6 @@ export default function Header() {
           <div className="hidden shrink-0 items-center gap-5 text-white/80 md:flex">
             <a href={telHref(site.phones[0])} className="flex items-center gap-1.5 hover:text-gold-300"><Phone className="h-3.5 w-3.5 text-gold-400" />{site.phones[0]}</a>
             <a href={`mailto:${site.email}`} className="flex items-center gap-1.5 hover:text-gold-300"><Mail className="h-3.5 w-3.5 text-gold-400" />{site.email}</a>
-            <a href={site.links.erpLogin} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-gold-300"><LogIn className="h-3.5 w-3.5 text-gold-400" />ERP Login</a>
           </div>
         </div>
       </div>
@@ -202,10 +201,9 @@ export default function Header() {
               <Link href="/admissions" onClick={() => setOpen(false)} className="block bg-gold-400 py-3.5 text-center font-bold text-maroon-950">
                 Apply Now
               </Link>
-              <div className="grid grid-cols-3 gap-2 text-xs">
+              <div className="grid grid-cols-2 gap-2 text-xs">
                 <a href={telHref(site.phones[0])} className="flex flex-col items-center gap-1 border border-white/15 py-3"><Phone className="h-4 w-4 text-gold-400" />Call</a>
                 <a href={`mailto:${site.email}`} className="flex flex-col items-center gap-1 border border-white/15 py-3"><Mail className="h-4 w-4 text-gold-400" />Email</a>
-                <a href={site.links.erpLogin} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-1 border border-white/15 py-3"><LogIn className="h-4 w-4 text-gold-400" />ERP</a>
               </div>
             </div>
           </motion.div>
