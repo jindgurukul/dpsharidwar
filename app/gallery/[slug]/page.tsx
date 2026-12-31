@@ -7,7 +7,7 @@ import { ArrowLeft } from "lucide-react";
 import PhotoGrid from "@/components/photos/PhotoGrid";
 import { PageHero } from "@/components/ui";
 import { photo } from "@/lib/photos";
-import { formatDate, getAlbum } from "@/lib/schoolApi";
+import { formatDate, getAlbum, toPhotos } from "@/lib/schoolApi";
 
 export async function generateMetadata({ params }: PageProps<"/gallery/[slug]">): Promise<Metadata> {
   const { slug } = await params;
@@ -34,14 +34,7 @@ async function AlbumDetail({ params }: Pick<PageProps<"/gallery/[slug]">, "param
 
   const { title } = album;
   const subtitle = [album.event_date && formatDate(album.event_date), album.location].filter(Boolean).join(" · ");
-  const photos = (album.images?.data ?? []).filter((p) => p.sizes.length > 0).map((p) => ({
-    src: p.display_url!,
-    w: p.width,
-    h: p.height,
-    alt: p.alt_text || p.caption || title,
-    sizes: p.sizes,
-    download: p.can_download ? p.download_url : "",
-  }));
+  const photos = toPhotos(album);
 
   return (
     <>

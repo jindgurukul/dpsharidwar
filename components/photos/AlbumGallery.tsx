@@ -1,17 +1,27 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { Camera } from "lucide-react";
 import PhotoGrid from "./PhotoGrid";
+import { photoLoader } from "@/lib/photoLoader";
 import type { Album } from "@/lib/photos";
 
-/** The full photo gallery: album index, category filter, and every album's photos. */
-export default function AlbumGallery({ albums }: { albums: Album[] }) {
-  const cats = ["All", ...Array.from(new Set(albums.map((a) => a.category)))];
+type GalleryAlbum = Omit<Album, "category">;
+
+/** The full photo gallery: album index, album filter, and every album's photos. */
+export default function AlbumGallery({ albums }: { albums: GalleryAlbum[] }) {
+  const tabs = [{ slug: "All", title: "All" }, ...albums];
   const [active, setActive] = useState("All");
-  const shown = active === "All" ? albums : albums.filter((a) => a.category === active);
+  const shown = active === "All" ? albums : albums.filter((a) => a.slug === active);
+
+  // Albums are linked as /gallery#<slug>, but arrive after the page has opened
+  useEffect(() => {
+    const slug = window.location.hash.slice(1);
+    if (slug) document.getElementById(slug)?.scrollIntoView();
+  }, []);
 
   return (
     <>
@@ -24,7 +34,7 @@ export default function AlbumGallery({ albums }: { albums: Album[] }) {
             onClick={() => setActive("All")}
             className="group relative aspect-[4/3] overflow-hidden rounded-md bg-maroon-900"
           >
-            <Image src={a.photos[0].src} alt={a.title} fill sizes="(min-width: 1024px) 20vw, 50vw" className="object-cover opacity-80 transition duration-700 group-hover:scale-110 group-hover:opacity-100" />
+            <Image src={a.photos[0].src} alt={a.title} loader={a.photos[0].sizes && photoLoader(a.photos[0].sizes)} fill sizes="(min-width: 1024px) 20vw, 50vw" className="object-cover opacity-80 transition duration-700 group-hover:scale-110 group-hover:opacity-100" />
             <span className="absolute inset-0 bg-gradient-to-t from-maroon-950/90 via-maroon-950/20 to-transparent" />
             <span className="absolute inset-x-0 bottom-0 p-3 text-left text-white">
               <span className="block font-display text-sm font-bold leading-tight sm:text-base">{a.title}</span>
@@ -38,21 +48,21 @@ export default function AlbumGallery({ albums }: { albums: Album[] }) {
 
       {/* Filter */}
       <div className="sticky top-12 z-30 -mx-4 mt-16 bg-sandal-50/90 px-4 py-4 backdrop-blur">
-        <div className="flex flex-wrap justify-center gap-2" role="tablist">
-          {cats.map((c) => (
+        <div className="flex gap-2 [scrollbar-width:none] overflow-x-auto" role="tablist">
+          {tabs.map((c) => (
             <button
-              key={c}
+              key={c.slug}
               role="tab"
-              aria-selected={active === c}
-              onClick={() => setActive(c)}
-              className={`relative rounded-full border-2 px-5 py-2.5 text-sm font-bold transition ${
-                active === c ? "border-maroon-900 text-white" : "border-maroon-900/15 bg-white text-maroon-900 hover:border-maroon-900"
+              aria-selected={active === c.slug}
+              onClick={() => setActive(c.slug)}
+              className={`relative shrink-0 rounded-full border-2 px-5 py-2.5 text-sm font-bold transition ${
+                active === c.slug ? "border-maroon-900 text-white" : "border-maroon-900/15 bg-white text-maroon-900 hover:border-maroon-900"
               }`}
             >
-              {active === c && (
+              {active === c.slug && (
                 <motion.span layoutId="album-pill" className="absolute inset-0 rounded-full bg-maroon-900" transition={{ type: "spring", damping: 26, stiffness: 300 }} />
               )}
-              <span className="relative">{c}</span>
+              <span className="relative">{c.title}</span>
             </button>
           ))}
         </div>
@@ -74,9 +84,10 @@ export default function AlbumGallery({ albums }: { albums: Album[] }) {
             >
               <div className="mb-8 flex flex-col justify-between gap-4 border-b-2 border-dashed border-sandal-200 pb-6 md:flex-row md:items-end">
                 <div className="max-w-2xl">
-                  <span className="text-xs font-bold uppercase tracking-[0.2em] text-saffron-600">{a.category}</span>
-                  <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-maroon-900 sm:text-4xl">{a.title}</h2>
-                  <p className="mt-2 text-muted">{a.text}</p>
+                  <h2 className="font-display text-3xl font-bold tracking-tight text-maroon-900 sm:text-4xl">
+                    <Link href={`/gallery/${a.slug}`} className="hover:text-saffron-600">{a.title}</Link>
+                  </h2>
+                  {a.text && <p className="mt-2 text-muted">{a.text}</p>}
                 </div>
                 <span className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-maroon-900 px-4 py-2 text-sm font-bold text-white">
                   <Camera className="h-4 w-4 text-gold-400" /> {a.photos.length} photo{a.photos.length > 1 ? "s" : ""}

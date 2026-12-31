@@ -6,7 +6,7 @@ import { PageHero } from "@/components/ui";
 import { photo } from "@/lib/photos";
 import { site, telHref } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Contact Us", description: "Contact Haridwar DPS, Laksar Road, Pherupur, Haridwar. Phone +91 7417654001, email info@dpspherupur.com." };
+export const metadata: Metadata = { title: "Contact Us", description: "Contact Haridwar DPS, Laksar Road, Pherupur, Haridwar. Phone +91 7417654001, email haridwardps2026@gmail.com." };
 
 export default function ContactPage() {
   const cards = [

@@ -114,7 +114,7 @@ export default function StudentsPage() {
                       <h3 className="font-display text-2xl font-bold text-maroon-900 sm:text-3xl">{a.title}</h3>
                       <p className="mt-1 max-w-2xl text-muted">{a.text}</p>
                     </div>
-                    <Link href={`/gallery#${slug}`} className="text-sm font-bold text-saffron-600 hover:text-maroon-900">Open album →</Link>
+                    <Link href={`/gallery#dps-${slug}`} className="text-sm font-bold text-saffron-600 hover:text-maroon-900">Open album →</Link>
                   </div>
                   <PhotoGrid photos={a.photos} title={a.title} limit={8} />
                 </div>

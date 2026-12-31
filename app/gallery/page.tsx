@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Play } from "lucide-react";
 import Reveal from "@/components/Reveal";
-import AlbumGallery from "@/components/photos/AlbumGallery";
-import LatestAlbums from "@/components/school/LatestAlbums";
+import SchoolGallery from "@/components/school/SchoolGallery";
 import { CtaBand, PageHero, SectionHeading } from "@/components/ui";
 import { videos } from "@/lib/content";
-import { albums, allPhotos, photo } from "@/lib/photos";
+import { photo } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: "Gallery",
@@ -19,17 +18,16 @@ export default function GalleryPage() {
       <PageHero
         eyebrow="Photo & Video Gallery"
         title="Moments that make memories"
-        text={`${allPhotos.length} photos across ${albums.length} albums: our campus, classrooms, festivals, national days and activities.`}
+        text="Our campus, classrooms, festivals, national days and activities."
         crumbs={[{ label: "Gallery" }]}
         image={photo(54)}
       />
-      <Suspense fallback={null}>
-        <LatestAlbums />
-      </Suspense>
       <section className="container-x py-20 lg:py-24">
-        <SectionHeading eyebrow="Albums" title={<>Browse by <span className="italic text-saffron-500">occasion</span></>} text="Tap an album to jump to it, or filter by category. Click any photo to view it full screen." />
+        <SectionHeading eyebrow="Albums" title={<>Browse by <span className="italic text-saffron-500">occasion</span></>} text="Tap an album to jump to it, or pick one below. Click any photo to view it full screen." />
         <div className="mt-12">
-          <AlbumGallery albums={albums} />
+          <Suspense fallback={<p className="py-10 text-center text-muted">Loading photos...</p>}>
+            <SchoolGallery />
+          </Suspense>
         </div>
       </section>
 

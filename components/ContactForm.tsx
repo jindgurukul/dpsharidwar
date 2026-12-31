@@ -21,6 +21,7 @@ export default function ContactForm() {
     setError("");
     setStatus("sending");
     const message = await submitEnquiry({
+      ...Object.fromEntries([...f.keys()].map((k) => [k, get(k)])),
       name: get("name"),
       email: get("email"),
       phone: get("phone"),

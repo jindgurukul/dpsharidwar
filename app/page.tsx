@@ -8,7 +8,7 @@ import Icon from "@/components/Icon";
 import { Corners, Diya, Divider, EmblemBand, EmblemDiamond, Lotus, Mandala, Om, Shloka, SymbolIcon } from "@/components/Sacred";
 import { Button, CtaBand, Eyebrow, SectionHeading } from "@/components/ui";
 import { distances, facilities, homeIntro, leaders, logoSymbols, news, streams } from "@/lib/content";
-import { album, allPhotos, photo } from "@/lib/photos";
+import { album, photo } from "@/lib/photos";
 import { notices, site } from "@/lib/site";
 
 const quickLinks = [
@@ -277,12 +277,12 @@ export default function Home() {
               title={<>Festivals, prayers &amp; <span className="italic text-saffron-600">celebrations</span></>}
               text="Assemblies, competitions, national days and festivals, where students lead, perform and grow together."
             />
-            <Reveal><Button href="/gallery" variant="outline">See all {allPhotos.length} photos</Button></Reveal>
+            <Reveal><Button href="/gallery" variant="outline">See all photos</Button></Reveal>
           </div>
           <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
             {featuredAlbums.map((a, i) => (
               <Reveal key={a.slug} delay={(i % 3) * 0.08}>
-                <Link href={`/gallery#${a.slug}`} className="group block border border-sandal-200 bg-white p-2 shadow-sm transition hover:shadow-lg">
+                <Link href={`/gallery#dps-${a.slug}`} className="group block border border-sandal-200 bg-white p-2 shadow-sm transition hover:shadow-lg">
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <Image src={a.photos[0].src} alt={a.title} fill sizes="(min-width: 768px) 33vw, 50vw" className="object-cover transition duration-500 group-hover:scale-105" />
                   </div>

@@ -13,7 +13,7 @@ export const site = {
     state: "Uttarakhand – 249404",
   },
   phones: ["+91 7417654001", "+91 7417654002"],
-  email: "info@dpspherupur.com",
+  email: "haridwardps2026@gmail.com",
   website: "https://dpspherupur.com",
   cbse: { affiliation: "3530678", schoolCode: "80148" },
   mapQuery: "Delhi Public School Pherupur, Laksar Road, Haridwar, Uttarakhand 249404",

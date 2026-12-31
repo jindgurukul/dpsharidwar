@@ -320,4 +320,3 @@ export const photo = (n: number): Photo => {
   for (const a of albums) for (const ph of a.photos) if (ph.src === src) return ph;
   throw new Error(`Unknown photo ${n}`);
 };
-export const allPhotos = albums.flatMap((a) => a.photos);

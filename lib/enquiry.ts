@@ -14,8 +14,24 @@ export type Enquiry = { name: string; email: string; phone: string; type: string
 // Last 10 digits, so "+91 98765 43210" and "098765-43210" both work
 const phoneDigits = (phone: string) => phone.replace(/\D/g, "").slice(-10);
 
+// The API saves only these fields. Anything else a form collects is added to
+// the message as "Label: value" lines, so it is never lost.
+const API_FIELDS = ["name", "email", "phone", "subject", "type", "message"];
+
+const labelOf = (key: string) => {
+  const words = key.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/[_-]+/g, " ").toLowerCase();
+  return words.charAt(0).toUpperCase() + words.slice(1);
+};
+
+function mergeExtraFields(form: Record<string, string>) {
+  const extra = Object.entries(form)
+    .filter(([key, value]) => !API_FIELDS.includes(key) && String(value ?? "").trim())
+    .map(([key, value]) => `${labelOf(key)}: ${String(value).trim()}`);
+  return [(form.message ?? "").trim(), extra.join("\n")].filter(Boolean).join("\n\n");
+}
+
 /** Returns an error message, or "" when the enquiry was saved. */
-export async function submitEnquiry(form: Enquiry): Promise<string> {
+export async function submitEnquiry(form: Enquiry & Record<string, string>): Promise<string> {
   const phone = phoneDigits(form.phone);
   if (!form.name.trim() || !form.message.trim()) return "Please enter your name and message.";
   if (!/^[6-9]\d{9}$/.test(phone)) return "Please enter a valid 10-digit mobile number.";
@@ -30,7 +46,7 @@ export async function submitEnquiry(form: Enquiry): Promise<string> {
         phone,
         type: form.type,
         subject: form.subject.trim(),
-        message: form.message.trim(),
+        message: mergeExtraFields(form),
       }),
     });
     // The API can answer 200 with status: false
