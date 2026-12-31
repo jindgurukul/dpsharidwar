@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Cinzel, Cormorant_Garamond, Mukta, Tiro_Devanagari_Sanskrit } from "next/font/google";
+import { site } from "@/lib/site";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import "./globals.css";
@@ -11,7 +12,7 @@ const mukta = Mukta({ variable: "--font-mukta", subsets: ["latin", "devanagari"]
 const devanagari = Tiro_Devanagari_Sanskrit({ variable: "--font-devanagari", subsets: ["devanagari"], weight: "400", style: ["normal", "italic"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://dpspherupur.com"),
+  metadataBase: new URL(site.website),
   title: {
     default: "Haridwar DPS, Pherupur | CBSE School in Haridwar",
     template: "%s | Haridwar DPS",

@@ -105,7 +105,7 @@ export default function Footer() {
               </li>
             </ul>
             <Link
-              href="/admissions"
+              href="/admissions#enquiry"
               className="mt-6 inline-block rounded-sm border-2 border-gold-400 bg-gold-400 px-5 py-2.5 text-sm font-semibold text-maroon-950 transition hover:bg-transparent hover:text-gold-300"
             >
               Apply Now

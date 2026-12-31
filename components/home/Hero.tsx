@@ -89,7 +89,7 @@ export default function Hero() {
               A CBSE school on the Haridwar–Laksar Road, guided by our motto, <b className="font-semibold text-gold-300">{site.motto}</b>.
             </p>
             <div className="mt-9 flex flex-wrap justify-center gap-4">
-              <Button href="/admissions" variant="sun">Apply for Admission</Button>
+              <Button href="/admissions#enquiry" variant="sun">Apply for Admission</Button>
               <Button href="/about" variant="light">About the School</Button>
             </div>
           </motion.div>

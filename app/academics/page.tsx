@@ -23,8 +23,8 @@ const approach = [
 ];
 
 const resources = [
-  { icon: CalendarDays, id: "planner", title: "Yearly Planner", text: "Month-wise plan of events, activities and examinations.", href: "https://dpspherupur.com/yearlyplanner.php" },
-  { icon: CalendarHeart, id: "holidays", title: "List of Holidays", text: "Festivals and holidays for the academic session.", href: "https://dpspherupur.com/holiday.php" },
+  { icon: CalendarDays, id: "planner", title: "Yearly Planner", text: "Month-wise plan of events, activities and examinations.", href: "/downloads" },
+  { icon: CalendarHeart, id: "holidays", title: "List of Holidays", text: "Festivals and holidays for the academic session.", href: "/downloads" },
   { icon: ClipboardList, id: "exams", title: "Examinations", text: "Periodic tests, half-yearly and annual examination schedules.", href: "/downloads" },
   { icon: Download, id: "downloads", title: "Download Section", text: "Circulars, book lists and CBSE disclosures.", href: "/downloads" },
 ];
@@ -106,7 +106,6 @@ export default function AcademicsPage() {
         <SectionHeading eyebrow="Calendar & Resources" title="Plan the year ahead" />
         <div className="mt-12 grid gap-5 sm:grid-cols-2">
           {resources.map((r, i) => {
-            const external = r.href.startsWith("http");
             const inner = (
               <>
                 <span className="grid h-14 w-14 shrink-0 place-items-center rounded-md bg-saffron-100 text-saffron-600 transition group-hover:bg-saffron-500 group-hover:text-white">
@@ -123,11 +122,7 @@ export default function AcademicsPage() {
             return (
               <Reveal key={r.title} delay={(i % 2) * 0.08}>
                 <div id={r.id} className="h-full scroll-mt-28">
-                  {external ? (
-                    <a href={r.href} target="_blank" rel="noopener noreferrer" className={cls}>{inner}</a>
-                  ) : (
-                    <Link href={r.href} className={cls}>{inner}</Link>
-                  )}
+                  <Link href={r.href} className={cls}>{inner}</Link>
                 </div>
               </Reveal>
             );

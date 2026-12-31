@@ -21,24 +21,34 @@ export default function DownloadsPage() {
           <div key={g}>
             <h2 className="font-display text-2xl font-bold text-maroon-900">{g}</h2>
             <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {downloads.filter((d) => d.category === g).map((d, i) => (
-                <Reveal key={d.title} delay={i * 0.06} y={14}>
-                  <a
-                    href={d.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center gap-4 rounded-lg border border-sandal-200 bg-white p-5 transition hover:border-saffron-400 hover:shadow-lg"
-                  >
+              {downloads.filter((d) => d.category === g).map((d, i) => {
+                const inner = (
+                  <>
                     <span className="grid h-14 w-14 shrink-0 place-items-center rounded-md bg-saffron-100 text-saffron-600">
                       <FileText className="h-6 w-6" />
                     </span>
-                    <span className="flex-1 font-semibold text-maroon-900">{d.title}</span>
-                    <span className="grid h-10 w-10 place-items-center rounded-full bg-sandal-100 text-maroon-800 transition group-hover:bg-saffron-500 group-hover:text-white">
-                      <Download className="h-4 w-4" />
+                    <span className="flex-1 font-semibold text-maroon-900">
+                      {d.title}
+                      {!d.href && <span className="block text-sm font-normal text-muted">Available from the school office</span>}
                     </span>
-                  </a>
-                </Reveal>
-              ))}
+                    {d.href && (
+                      <span className="grid h-10 w-10 place-items-center rounded-full bg-sandal-100 text-maroon-800 transition group-hover:bg-saffron-500 group-hover:text-white">
+                        <Download className="h-4 w-4" />
+                      </span>
+                    )}
+                  </>
+                );
+                const cls = "group flex h-full items-center gap-4 rounded-lg border border-sandal-200 bg-white p-5";
+                return (
+                  <Reveal key={d.title} delay={i * 0.06} y={14}>
+                    {d.href ? (
+                      <a href={d.href} target="_blank" rel="noopener noreferrer" className={`${cls} transition hover:border-saffron-400 hover:shadow-lg`}>{inner}</a>
+                    ) : (
+                      <div className={cls}>{inner}</div>
+                    )}
+                  </Reveal>
+                );
+              })}
             </div>
           </div>
         ))}

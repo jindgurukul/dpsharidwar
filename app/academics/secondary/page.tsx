@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CalendarCheck, Check, Compass, FlaskConical, GraduationCap, Library, Monitor, Sigma, Target } from "lucide-react";
+import EnquirySection from "@/components/EnquirySection";
 import Reveal from "@/components/Reveal";
 import Icon from "@/components/Icon";
 import { Button, CtaBand, Note, PageHero, SectionHeading } from "@/components/ui";
@@ -265,6 +266,8 @@ export default function SecondaryPage() {
           </div>
         </Reveal>
       </section>
+
+      <EnquirySection className="pt-16" />
 
       <CtaBand />
     </>

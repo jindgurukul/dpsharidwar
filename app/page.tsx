@@ -3,6 +3,7 @@ import Image from "next/image";
 import { ArrowRight, Bell, CalendarDays, Download, MapPin, Navigation, Phone, UserPlus } from "lucide-react";
 import Hero from "@/components/home/Hero";
 import LeaderTabs from "@/components/home/LeaderTabs";
+import EnquirySection from "@/components/EnquirySection";
 import Reveal from "@/components/Reveal";
 import Icon from "@/components/Icon";
 import { Corners, Diya, Divider, EmblemBand, EmblemDiamond, Lotus, Mandala, Om, Shloka, SymbolIcon } from "@/components/Sacred";
@@ -385,6 +386,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <EnquirySection className="pt-20" />
 
       <CtaBand />
     </>

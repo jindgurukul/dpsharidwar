@@ -295,20 +295,16 @@ export const timings = [
   { group: "III to VIII", summer: "8:00 AM – 2:00 PM", winter: "8:30 AM – 2:30 PM" },
 ];
 
-export const videos = [
-  { title: "CWSN Toilets", text: "Accessible sanitation facilities for Children With Special Needs." },
-  { title: "Boundary Wall", text: "A secure, fully enclosed campus for student safety." },
-  { title: "IC Members", text: "Introducing the members of our Internal Committee." },
-];
-
-export const downloads = [
-  { title: "Periodic Test – I", category: "Examination", href: "https://dpspherupur.com/download.php" },
-  { title: "CBSE Mandatory Disclosure", category: "CBSE Data", href: "https://dpspherupur.com/download.php" },
-  { title: "Books Detail", category: "Academics", href: "https://dpspherupur.com/download.php" },
-  { title: "Revised Land Certificate", category: "CBSE Data", href: "https://dpspherupur.com/about-us.php" },
-  { title: "Self Affidavit", category: "CBSE Data", href: "https://dpspherupur.com/about-us.php" },
-  { title: "Yearly Planner", category: "Academics", href: "https://dpspherupur.com/yearlyplanner.php" },
-  { title: "List of Holidays", category: "Academics", href: "https://dpspherupur.com/holiday.php" },
+// Give a document an `href` (a file in public/) to make it downloadable.
+// Without one it is listed as available from the school office.
+export const downloads: { title: string; category: string; href?: string }[] = [
+  { title: "Periodic Test – I", category: "Examination" },
+  { title: "CBSE Mandatory Disclosure", category: "CBSE Data" },
+  { title: "Books Detail", category: "Academics" },
+  { title: "Revised Land Certificate", category: "CBSE Data" },
+  { title: "Self Affidavit", category: "CBSE Data" },
+  { title: "Yearly Planner", category: "Academics" },
+  { title: "List of Holidays", category: "Academics" },
 ];
 
 // `image` is a photo number from lib/photos.ts.
@@ -365,7 +361,7 @@ export const news: { title: string; category: string; text: string; href: string
   {
     title: "Periodic Test – I Schedule Released",
     category: "Examination",
-    text: "The schedule and syllabus for Periodic Test – I are available in the Download Section.",
+    text: "The schedule and syllabus for Periodic Test – I are available from the school office.",
     href: "/downloads",
     image: 104,
   },

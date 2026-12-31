@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { FileCheck2, Phone } from "lucide-react";
+import EnquirySection from "@/components/EnquirySection";
 import Reveal from "@/components/Reveal";
-import { Button, CheckList, CtaBand, Note, PageHero, SectionHeading } from "@/components/ui";
+import { CheckList, CtaBand, Note, PageHero, SectionHeading } from "@/components/ui";
 import { photo } from "@/lib/photos";
 import { admissionDocuments, admissionRules, admissionSteps } from "@/lib/content";
 import { site, telHref } from "@/lib/site";
@@ -14,7 +15,7 @@ export default function AdmissionsPage() {
       <PageHero
         eyebrow="Admissions Open"
         title="Begin your child's journey with us"
-        text="Admissions are open for Nursery to Class XI. Collect a registration form from the school office."
+        text="Admissions are open for Nursery to Class XI. Send an enquiry below or collect a registration form from the school office."
         crumbs={[{ label: "Admissions" }]}
        image={photo(53)} />
 
@@ -35,10 +36,9 @@ export default function AdmissionsPage() {
             </Reveal>
           ))}
         </div>
-        <Reveal className="mt-14 flex flex-wrap justify-center gap-4">
-          <Button href="/contact">Enquire Now</Button>
-        </Reveal>
       </section>
+
+      <EnquirySection id="enquiry" className="pb-20 lg:pb-28" />
 
       <section className="bg-sandal-100 py-20 lg:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-[1.3fr_1fr]">

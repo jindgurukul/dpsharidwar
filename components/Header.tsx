@@ -130,7 +130,7 @@ export default function Header() {
           <span className="font-display text-lg font-semibold text-gold-300 xl:hidden">Haridwar DPS</span>
           <div className="flex items-center gap-2">
             <Link
-              href="/admissions"
+              href="/admissions#enquiry"
               className="hidden bg-gold-400 px-4 py-1.5 text-sm font-semibold text-maroon-950 transition hover:bg-white sm:inline-block"
             >
               Apply Now
@@ -198,7 +198,7 @@ export default function Header() {
             </nav>
             <div className="space-y-3 p-5">
               <p className="text-center font-deva text-lg text-gold-300">॥ सेवा परमो धर्मः ॥</p>
-              <Link href="/admissions" onClick={() => setOpen(false)} className="block bg-gold-400 py-3.5 text-center font-bold text-maroon-950">
+              <Link href="/admissions#enquiry" onClick={() => setOpen(false)} className="block bg-gold-400 py-3.5 text-center font-bold text-maroon-950">
                 Apply Now
               </Link>
               <div className="grid grid-cols-2 gap-2 text-xs">
