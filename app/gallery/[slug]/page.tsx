@@ -41,7 +41,7 @@ async function AlbumDetail({ params }: Pick<PageProps<"/gallery/[slug]">, "param
       <PageHero image={photo(54)} eyebrow="Gallery" title={title} text={subtitle} crumbs={[{ label: "Gallery", href: "/gallery" }, { label: title }]} />
       <section className="container-x py-20">
         {album.description && <p className="mx-auto mb-12 max-w-3xl whitespace-pre-line text-center text-lg leading-relaxed text-muted">{album.description}</p>}
-        <PhotoGrid photos={photos} title={title} limit={24} />
+        <PhotoGrid photos={photos} title={title} pageSize={24} />
         <div className="mt-14 text-center">
           <Link href="/gallery" className="inline-flex items-center gap-2 px-6 py-3 font-semibold transition rounded-sm bg-maroon-900 text-white hover:bg-maroon-800">
             <ArrowLeft className="h-4 w-4" /> All albums

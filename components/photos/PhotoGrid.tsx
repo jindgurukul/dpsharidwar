@@ -4,23 +4,26 @@ import { useState } from "react";
 import Image from "next/image";
 import { Expand, Images } from "lucide-react";
 import Lightbox from "./Lightbox";
+import PhotoColumns, { type Columns } from "./PhotoColumns";
 import { photoLoader } from "@/lib/photoLoader";
 import type { Photo } from "@/lib/photos";
 
 /**
- * Masonry grid of photos with a built-in lightbox.
- * `limit` shows the first N with a "show all" button, so every photo stays reachable.
+ * Pinterest-style grid of photos with a built-in lightbox.
+ * `limit` shows the first N with a "show all" button; `pageSize` loads N more at a time on scroll.
  */
 export default function PhotoGrid({
   photos,
   title,
   limit,
-  cols = "columns-2 md:columns-3 lg:columns-4",
+  pageSize,
+  columns,
 }: {
   photos: Photo[];
   title?: string;
   limit?: number;
-  cols?: string;
+  pageSize?: number;
+  columns?: Columns;
 }) {
   const [open, setOpen] = useState<number | null>(null);
   const [all, setAll] = useState(false);
@@ -28,12 +31,14 @@ export default function PhotoGrid({
 
   return (
     <>
-      <div className={`${cols} gap-4 [&>*]:mb-4`}>
-        {shown.map((p, i) => (
+      <PhotoColumns
+        items={shown}
+        pageSize={pageSize}
+        columns={columns}
+        renderItem={(p, i) => (
           <button
-            key={p.src}
             onClick={() => setOpen(i)}
-            className="group relative block w-full break-inside-avoid overflow-hidden rounded-md bg-sandal-100 ring-1 ring-sandal-200"
+            className="group relative block w-full overflow-hidden rounded-md bg-sandal-100 ring-1 ring-sandal-200"
             aria-label={`Open photo ${i + 1}${title ? ` of ${title}` : ""}`}
           >
             <Image
@@ -50,8 +55,8 @@ export default function PhotoGrid({
               <Expand className="h-4 w-4" />
             </span>
           </button>
-        ))}
-      </div>
+        )}
+      />
       {limit && photos.length > limit && (
         <div className="mt-6 text-center">
           <button

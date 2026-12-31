@@ -20,7 +20,7 @@ export default function GalleryPage() {
         image={photo(54)}
       />
       <section className="container-x py-20 lg:py-24">
-        <SectionHeading eyebrow="Albums" title={<>Browse by <span className="italic text-saffron-500">occasion</span></>} text="Tap an album to jump to it, or pick one below. Click any photo to view it full screen." />
+        <SectionHeading eyebrow="Albums" title={<>Browse by <span className="italic text-saffron-500">occasion</span></>} text="Pick an album, or scroll through every photo. Click any photo to view it full screen." />
         <div className="mt-12">
           <Suspense fallback={<p className="py-10 text-center text-muted">Loading photos...</p>}>
             <SchoolGallery />

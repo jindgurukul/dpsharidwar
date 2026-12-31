@@ -74,7 +74,7 @@ export default function ParentsPage() {
             <h3 className="font-display text-2xl font-bold text-maroon-900">Parent–Teacher Meeting</h3>
             <p className="mt-2 text-muted">{album("ptm").text}</p>
             <div className="mt-6">
-              <PhotoGrid photos={album("ptm").photos} title="Parent–Teacher Meeting" limit={6} cols="columns-2 md:columns-3" />
+              <PhotoGrid photos={album("ptm").photos} title="Parent–Teacher Meeting" limit={6} columns={[[0, 2], [768, 3]]} />
             </div>
           </div>
         </ZoneSection>

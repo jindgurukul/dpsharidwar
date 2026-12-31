@@ -124,7 +124,7 @@ export default function AboutPage() {
       <section className="container-x py-20 lg:py-28">
         <SectionHeading eyebrow="Campus" title={<>A glimpse of <span className="italic text-saffron-500">our school</span></>} />
         <div className="mt-12">
-          <PhotoGrid photos={[...album("campus").photos, ...album("science-lab").photos.slice(0, 3), ...album("classrooms").photos.slice(0, 5)]} title="Haridwar DPS campus" cols="columns-2 lg:columns-3" />
+          <PhotoGrid photos={[...album("campus").photos, ...album("science-lab").photos.slice(0, 3), ...album("classrooms").photos.slice(0, 5)]} title="Haridwar DPS campus" columns={[[0, 2], [1024, 3]]} />
         </div>
       </section>
 
