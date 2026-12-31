@@ -12,7 +12,7 @@ export const site = {
     line2: "Pherupur, Haridwar",
     state: "Uttarakhand – 249404",
   },
-  phones: ["+91 7417654001", "+91 7417654002"],
+  phones: ["+91 9085095002", "+91 7417654002"],
   email: "haridwardps2026@gmail.com",
   website: "https://haridwardps.in",
   cbse: { affiliation: "3530678", schoolCode: "80148" },
@@ -80,5 +80,5 @@ export const notices = [
   "CBSE Mandatory Disclosure available in the Download Section",
   "Every student carries an RFID-enabled identity card for safety",
   "Parents: please deposit monthly fees before the 10th of each month",
-  "Visit our campus on Laksar Road, Pherupur. Call +91 7417654001",
+  "Visit our campus on Laksar Road, Pherupur. Call +91 9085095002",
 ];
